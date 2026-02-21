@@ -40,7 +40,7 @@ class ECGPreprocessor:
             beat = signal[start:end]
         
             if len(beat) == window_size:
-                # NORMALIZE EACH BEAT INDIVIDUALLY
+                # Normalize each beat individually
                 beat = (beat - beat.mean()) / (beat.std() + 1e-8)
                 beats.append(beat)
                 valid_indices.append(i)
