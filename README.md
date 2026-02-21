@@ -56,7 +56,8 @@ python train.py
 │   ├── data/           # Data loading and preprocessing
 │   ├── models/         # Model architectures
 │   ├── training/       # Training and evaluation logic
-│   └── utils/          # Configuration and helpers
+│   ├── utils/          # Configuration and helpers
+|   └── visualization/  # Plots and report generator
 ├── train_final.py      # Main training script
 └── README.md
 ```
@@ -67,6 +68,34 @@ python train.py
 - **Configurable** - Easy to adjust hyperparameters
 - **Reproducible** - Fixed random seeds
 - **Well-documented** - Comprehensive code comments
+
+## Results
+
+### Overall Performance
+
+<p align="center">
+  <img src="outputs/train_20260221_141602/figures/1_summary.png" width="900">
+</p>
+
+**Key Highlights:**
+- 95.6% overall accuracy with patient-wise splitting
+- 97.5% F1 on Normal beats (most common class)
+- 81.7% F1 on Ventricular beats (critical arrhythmia)
+- 94.2% F1 on Paced beats
+
+### Confusion Matrix
+
+<p align="center">
+  <img src="outputs/train_20260221_141602/figures/confusion_matrix.png" width="700">
+</p>
+
+Green diagonal shows correct predictions. Model achieves >99% specificity on Normal beats while maintaining good sensitivity for dangerous arrhythmias (VE).
+
+### Sample ECG Morphology
+
+<p align="center">
+  <img src="outputs/train_20260221_141602/figures/sample_beats.png" width="700">
+</p>
 
 ## Citation
 
