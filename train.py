@@ -38,7 +38,7 @@ def main():
 
     # Create output directory
     timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    output_dir = config.output_dir / f"final_{timestamp}"
+    output_dir = config.output_dir / f"train_{timestamp}"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     logger = setup_logging(Path("training_logs"), timestamp)

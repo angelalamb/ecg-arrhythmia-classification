@@ -46,7 +46,7 @@ python scripts/download_data.py
 # Train model
 python train.py
 
-# Model + metrics saved to outputs/final_TIMESTAMP/
+# Model + metrics saved to outputs/train_TIMESTAMP/
 # Training log saved to training_logs/train_TIMESTAMP.log
 ```
 
