@@ -12,7 +12,6 @@ logger = logging.getLogger(__name__)
 
 
 class ECGEvaluator:
-    """Handles model evaluation"""
     
     def __init__(self, model, device, class_names):
         self.model = model

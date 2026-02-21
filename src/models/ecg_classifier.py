@@ -1,4 +1,3 @@
-"""ECG Classification Model"""
 import torch.nn as nn
 
 

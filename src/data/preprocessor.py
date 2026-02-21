@@ -1,4 +1,3 @@
-# src/data/preprocessor.py
 import numpy as np
 from scipy import signal as scipy_signal
 
@@ -55,24 +54,21 @@ class ECGPreprocessor:
         signal = record_data['signal']
         fs = record_data['fs']
     
-        # 1. Denoise
+        # Denoise
         signal = self.denoise(signal, fs)
     
-        # 2. DO NOT normalize the whole signal here
-        # (normalization now happens per-beat in segment_beats)
-    
-        # 3. Segment into beats (which will normalize each individually)
+        # Segment into beats (which will normalize each individually)
         beats, valid_indices = self.segment_beats(
             signal, 
             record_data['sample_indices']
         )
     
-        # 4. Map all labels to AAMI classes
+        # Map all labels to AAMI classes
         loader = MITBIHLoader()
         all_labels = [loader.map_to_aami(sym) 
                     for sym in record_data['symbols']]
     
-        # 5. Keep only labels for successfully segmented beats
+        # Keep only labels for successfully segmented beats
         valid_labels = [all_labels[i] for i in valid_indices]
     
         return beats, valid_labels
@@ -83,25 +79,20 @@ class ECGPreprocessor:
         
         signal = record_data['signal']
         fs = record_data['fs']
-        
-        # 1. Denoise
+
         signal = self.denoise(signal, fs)
-        
-        # 2. Normalize
+
         signal = self.normalize(signal)
-        
-        # 3. Segment into beats
+
         beats, valid_indices = self.segment_beats(
             signal, 
             record_data['sample_indices']
         )
         
-        # 4. Map all labels to AAMI classes
         loader = MITBIHLoader()
         all_labels = [loader.map_to_aami(sym) 
                      for sym in record_data['symbols']]
         
-        # 5. Keep only labels for successfully segmented beats
         valid_labels = [all_labels[i] for i in valid_indices]
         
         return beats, valid_labels

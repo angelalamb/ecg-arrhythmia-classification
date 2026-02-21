@@ -1,8 +1,3 @@
-"""
-ECG Arrhythmia Classification - Main Training Script
-Clean, modular implementation with patient-wise splitting
-"""
-
 import logging
 from datetime import datetime
 from pathlib import Path

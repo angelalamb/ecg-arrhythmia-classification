@@ -10,7 +10,6 @@ logger = logging.getLogger(__name__)
 
 
 class ECGTrainer:
-    """Handles model training"""
     
     def __init__(self, model, config, output_dir):
         self.model = model

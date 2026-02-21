@@ -28,7 +28,7 @@ class Config:
     random_state: int = 500
     
     # Hardware
-    device: str = 'auto'  # 'auto', 'mps', 'cuda', or 'cpu'
+    device: str = 'auto'
     num_workers: int = 0
     
     def __post_init__(self):
