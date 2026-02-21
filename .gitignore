@@ -26,6 +26,9 @@ training_logs/
 # macOS
 .DS_Store
 
+# Background process output
+nohup.out
+
 # IDE
 .vscode/
 .idea/
