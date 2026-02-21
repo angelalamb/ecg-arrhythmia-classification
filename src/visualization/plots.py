@@ -1,9 +1,12 @@
 import logging
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors
 import seaborn as sns
 import json
 from pathlib import Path
+
+_BYG_CMAP = mcolors.LinearSegmentedColormap.from_list('BlYlGn', ['steelblue', 'yellow', 'darkgreen'])
 
 logger = logging.getLogger(__name__)
 # Set style
@@ -34,7 +37,7 @@ def plot_confusion_matrix(results_path, save_path=None):
     fig, ax = plt.subplots(figsize=(11, 9))
     
     # Use diverging colormap - diagonal green (good), off-diagonal red (bad)
-    im = ax.imshow(cm_percent, cmap='RdYlGn', vmin=0, vmax=100)
+    im = ax.imshow(cm_percent, cmap=_BYG_CMAP, vmin=0, vmax=100)
     
     ax.set_xticks(np.arange(5))
     ax.set_yticks(np.arange(5))
@@ -117,7 +120,7 @@ def plot_training_history(history_path, save_path=None):
     # Loss curves
     axes[0].plot(epochs, history['train_loss'], 'b-', 
                 label='Training Loss', linewidth=2.5, marker='o', markersize=5)
-    axes[0].plot(epochs, history['val_loss'], 'r-', 
+    axes[0].plot(epochs, history['val_loss'], color='darkorange',
                 label='Validation Loss', linewidth=2.5, marker='s', markersize=5)
     
     # Limit y-axis to make spikes less dramatic
@@ -130,44 +133,36 @@ def plot_training_history(history_path, save_path=None):
     axes[0].set_title('Training and Validation Loss', fontsize=15, fontweight='bold', pad=15)
     axes[0].grid(True, alpha=0.3, linestyle='--')
     
-    # Mark best epoch
-    best_epoch = np.argmin(history['val_loss']) + 1
-    best_loss = min(history['val_loss'])
-    axes[0].axvline(best_epoch, color='green', linestyle='--', 
-                   alpha=0.6, linewidth=2)
-    axes[0].scatter([best_epoch], [best_loss], color='green', s=100, 
-                   zorder=5, edgecolor='darkgreen', linewidth=2)
-    
-    axes[0].legend(fontsize=12, loc='upper right', framealpha=0.9)
-    
+    axes[0].legend(fontsize=12, loc='upper left', framealpha=0.9)
+
     # Metrics curves
-    axes[1].plot(epochs, history['val_acc'], 'b-', 
+    axes[1].plot(epochs, history['val_acc'], 'b-',
                 label='Accuracy', linewidth=2.5, marker='o', markersize=5)
-    axes[1].plot(epochs, history['val_f1'], 'darkorange', 
+    axes[1].plot(epochs, history['val_f1'], 'darkorange',
                 label='Macro F1', linewidth=2.5, marker='s', markersize=5)
-    
+
     axes[1].set_xlabel('Epoch', fontsize=13, fontweight='bold')
     axes[1].set_ylabel('Score', fontsize=13, fontweight='bold')
     axes[1].set_title('Validation Metrics', fontsize=15, fontweight='bold', pad=15)
     axes[1].grid(True, alpha=0.3, linestyle='--')
     axes[1].set_ylim([0, 1.05])
-    
-    # Add summary text box
+
+    axes[1].legend(fontsize=12, loc='lower left', framealpha=0.9)
+
+    # Summary stats in bottom-right
     final_acc = history['val_acc'][-1]
     final_f1 = history['val_f1'][-1]
     best_acc = max(history['val_acc'])
-    
+
     textstr = f'Best Acc: {best_acc:.3f}\nFinal Acc: {final_acc:.3f}\nFinal F1: {final_f1:.3f}'
     axes[1].text(0.98, 0.02, textstr,
-                transform=axes[1].transAxes, 
+                transform=axes[1].transAxes,
                 fontsize=11,
                 verticalalignment='bottom',
                 horizontalalignment='right',
-                bbox=dict(boxstyle='round', facecolor='lightblue', alpha=0.8, 
+                bbox=dict(boxstyle='round', facecolor='lightblue', alpha=0.8,
                          edgecolor='black', linewidth=1.5))
-    
-    axes[1].legend(fontsize=12, loc='lower right', framealpha=0.9)
-    
+
     plt.tight_layout()
     
     if save_path:
@@ -259,9 +254,7 @@ def plot_class_performance(results_path, save_path=None):
     
     fig, ax = plt.subplots(figsize=(11, 7))
     
-    colors = ['darkgreen' if f1 > 0.7 else 'orange' if f1 > 0.4 else 'darkred' 
-              for f1 in f1_scores]
-    bars = ax.bar(class_names, f1_scores, color=colors, alpha=0.8, 
+    bars = ax.bar(class_names, f1_scores, color=_BYG_CMAP(0.0),
                   edgecolor='black', linewidth=2)
     
     # Add value labels
@@ -276,16 +269,6 @@ def plot_class_performance(results_path, save_path=None):
     ax.set_title('Per-Class F1 Performance', fontsize=16, fontweight='bold', pad=15)
     ax.set_ylim([0, 1.05])
     ax.grid(True, axis='y', alpha=0.3, linestyle='--')
-    
-    # Add interpretation lines
-    ax.axhline(y=0.9, color='darkgreen', linestyle='--', alpha=0.5, 
-              linewidth=1.5, label='Excellent (≥0.90)')
-    ax.axhline(y=0.7, color='green', linestyle='--', alpha=0.5, 
-              linewidth=1.5, label='Good (≥0.70)')
-    ax.axhline(y=0.5, color='orange', linestyle='--', alpha=0.5, 
-              linewidth=1.5, label='Fair (≥0.50)')
-    
-    ax.legend(fontsize=11, loc='upper right', framealpha=0.9)
     
     # Add caption
     fig.text(0.5, 0.02, 
@@ -321,7 +304,7 @@ def plot_class_distribution(results_path, save_path=None):
     
     fig, ax = plt.subplots(figsize=(10, 6))
     
-    bars = ax.bar(class_names, support, color='steelblue', alpha=0.7, 
+    bars = ax.bar(class_names, support, color=_BYG_CMAP(1.0),
                   edgecolor='black', linewidth=1.5)
     
     # Add labels
@@ -360,8 +343,8 @@ def plot_summary(results_path, save_path=None):
     with open(results_path) as f:
         results = json.load(f)
     
-    fig = plt.figure(figsize=(16, 10))
-    gs = fig.add_gridspec(2, 2, hspace=0.3, wspace=0.3)
+    fig = plt.figure(figsize=(16, 11))
+    gs = fig.add_gridspec(2, 2, hspace=0.45, wspace=0.35)
     
     # 1. Key Metrics (top-left)
     ax1 = fig.add_subplot(gs[0, 0])
@@ -390,9 +373,9 @@ def plot_summary(results_path, save_path=None):
     • ~500K parameters
     """
     
-    ax1.text(0.1, 0.95, metrics_text, 
+    ax1.text(0.05, 0.95, metrics_text,
             transform=ax1.transAxes,
-            fontsize=13,
+            fontsize=11,
             verticalalignment='top',
             family='monospace',
             bbox=dict(boxstyle='round', facecolor='lightblue', alpha=0.3))
@@ -402,7 +385,7 @@ def plot_summary(results_path, save_path=None):
     cm = np.array(results['confusion_matrix'])
     cm_percent = cm.astype('float') / cm.sum(axis=1)[:, np.newaxis] * 100
     
-    im = ax2.imshow(cm_percent, cmap='RdYlGn', vmin=0, vmax=100)
+    im = ax2.imshow(cm_percent, cmap=_BYG_CMAP, vmin=0, vmax=100)
     ax2.set_xticks(np.arange(5))
     ax2.set_yticks(np.arange(5))
     ax2.set_xticklabels(['N', 'S', 'V', 'F', 'Q'])
@@ -414,9 +397,7 @@ def plot_summary(results_path, save_path=None):
     ax3 = fig.add_subplot(gs[1, 0])
     class_names = ['Normal', 'SVE', 'VE', 'Fusion', 'Paced']
     f1_scores = results['per_class_f1']
-    colors = ['darkgreen' if f1 > 0.7 else 'orange' if f1 > 0.4 else 'darkred' 
-              for f1 in f1_scores]
-    ax3.bar(class_names, f1_scores, color=colors, alpha=0.8, edgecolor='black')
+    ax3.bar(class_names, f1_scores, color=_BYG_CMAP(0.0), edgecolor='black')
     ax3.set_ylim([0, 1.05])
     ax3.set_ylabel('F1 Score', fontweight='bold')
     ax3.set_title('Per-Class Performance', fontsize=14, fontweight='bold')
@@ -426,7 +407,7 @@ def plot_summary(results_path, save_path=None):
     # 4. Class Distribution (bottom-right)
     ax4 = fig.add_subplot(gs[1, 1])
     support = cm.sum(axis=1)
-    ax4.bar(class_names, support, color='steelblue', alpha=0.7, edgecolor='black')
+    ax4.bar(class_names, support, color=_BYG_CMAP(1.0), edgecolor='black')
     ax4.set_ylabel('Sample Count', fontweight='bold')
     ax4.set_title('Test Set Distribution', fontsize=14, fontweight='bold')
     ax4.grid(True, axis='y', alpha=0.3)
@@ -439,8 +420,9 @@ def plot_summary(results_path, save_path=None):
                 ha='center', va='bottom', fontsize=10)
     
     # Overall title
-    fig.suptitle('ECG Arrhythmia Classification - Results Summary', 
-                fontsize=18, fontweight='bold', y=0.98)
+    fig.suptitle('ECG Arrhythmia Classification - Results Summary',
+                fontsize=18, fontweight='bold', y=0.995)
+    plt.subplots_adjust(top=0.93)
     
     if save_path:
         fig.savefig(save_path, dpi=150, bbox_inches='tight')

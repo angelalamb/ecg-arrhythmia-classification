@@ -32,28 +32,28 @@ def generate_report(output_dir, data_dir='data/raw'):
     logger.info("1/5 Summary Figure...")
     plot_summary(
         output_dir / 'test_results.json',
-        save_path=figures_dir / '1_summary.png'
+        save_path=figures_dir / 'summary.png'
     )
 
-    logger.info("1/4 Confusion Matrix...")
+    logger.info("2/5 Confusion Matrix...")
     plot_confusion_matrix(
         output_dir / 'test_results.json',
         save_path=figures_dir / 'confusion_matrix.png'
     )
 
-    logger.info("2/4 Training Curves...")
+    logger.info("3/5 Training Curves...")
     plot_training_history(
         output_dir / 'training_history.json',
         save_path=figures_dir / 'training_curves.png'
     )
 
-    logger.info("3/4 Sample Beats...")
+    logger.info("4/5 Sample Beats...")
     plot_sample_beats(
         data_dir=data_dir,
         save_path=figures_dir / 'sample_beats.png'
     )
-
-    logger.info("4/4 Class Performance...")
+    
+    logger.info("5/5 Class Performance...")
     plot_class_performance(
         output_dir / 'test_results.json',
         save_path=figures_dir / 'class_performance.png'
