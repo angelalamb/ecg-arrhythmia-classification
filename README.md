@@ -58,7 +58,8 @@ python train.py
 │   ├── training/       # Training and evaluation logic
 │   ├── utils/          # Configuration and helpers
 |   └── visualization/  # Plots and report generator
-├── train_final.py      # Main training script
+├── train.py            # Main training script
+├── requirements.txt          
 └── README.md
 ```
 
