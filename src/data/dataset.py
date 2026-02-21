@@ -3,8 +3,6 @@ from torch.utils.data import Dataset
 
 
 class ECGDataset(Dataset):
-    """PyTorch dataset for ECG beats"""
-    
     def __init__(self, beats, labels):
         """
         Args:

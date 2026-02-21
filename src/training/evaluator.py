@@ -11,8 +11,7 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 
-class ECGEvaluator:
-    
+class ECGEvaluator:  
     def __init__(self, model, device, class_names):
         self.model = model
         self.device = device

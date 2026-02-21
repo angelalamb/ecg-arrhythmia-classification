@@ -9,8 +9,6 @@ logger = logging.getLogger(__name__)
 
 
 class MITBIHLoader:
-    """Load and prepare MIT-BIH Arrhythmia Database"""
-    
     AAMI_CLASSES = {
         'N': 0, 'L': 0, 'R': 0, 'e': 0, 'j': 0,    # Normal
         'A': 1, 'a': 1, 'J': 1, 'S': 1,            # Supraventricular

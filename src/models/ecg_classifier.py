@@ -2,9 +2,7 @@ import torch.nn as nn
 
 
 class ECGClassifier(nn.Module):
-    """CNN-based ECG arrhythmia classifier"""
-    
-    def __init__(self, input_size=200, num_classes=5, dropout=0.3):
+    def __init__(self, num_classes=5, dropout=0.3):
         super().__init__()
         
         self.features = nn.Sequential(

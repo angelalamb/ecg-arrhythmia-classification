@@ -2,8 +2,6 @@ import numpy as np
 from scipy import signal as scipy_signal
 
 class ECGPreprocessor:
-    """Preprocess ECG signals"""
-    
     def __init__(self, target_fs=360, beat_window=187):
         self.target_fs = target_fs
         self.beat_window = beat_window

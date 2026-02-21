@@ -9,8 +9,7 @@ import json
 logger = logging.getLogger(__name__)
 
 
-class ECGTrainer:
-    
+class ECGTrainer: 
     def __init__(self, model, config, output_dir):
         self.model = model
         self.config = config
