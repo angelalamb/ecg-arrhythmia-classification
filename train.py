@@ -1,6 +1,7 @@
 import logging
 from datetime import datetime
 from pathlib import Path
+from xml.parsers.expat import model
 from torch.utils.data import DataLoader
 
 from src.utils.config import Config
@@ -65,7 +66,6 @@ def main():
 
     # Create model
     model = ECGClassifier(
-        input_size=config.window_size,
         num_classes=5,
         dropout=config.dropout
     )
@@ -77,19 +77,23 @@ def main():
     trainer.fit(train_loader, val_loader)
 
     # Evaluate
-    checkpoint = trainer.load_checkpoint()
-    logger.info(f"Loaded best model from epoch {checkpoint['epoch']}")
-
     evaluator = ECGEvaluator(model, trainer.device, MITBIHLoader.CLASS_NAMES)
     y_true, y_pred, y_prob = evaluator.evaluate(test_loader)
-
+    
     metrics = evaluator.calculate_metrics(y_true, y_pred, y_prob)
     evaluator.print_results(metrics)
     evaluator.save_results(metrics, output_dir)
-
+    
+    # Generate visualizations
+    logger.info("\nGenerating visualizations...")
+    from src.visualization.report_generator import generate_report
+    generate_report(output_dir, config.data_dir)
+    
     logger.info("="*70)
     logger.info("COMPLETE!")
     logger.info("="*70)
+    logger.info(f"\n✓ Results: {output_dir}")
+    logger.info(f"✓ Figures: {output_dir / 'figures'}")   
 
 
 if __name__ == "__main__":
