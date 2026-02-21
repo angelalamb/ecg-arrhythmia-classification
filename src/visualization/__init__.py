@@ -3,6 +3,7 @@ from .plots import (
     plot_training_history,
     plot_sample_beats,
     plot_class_performance,
+    plot_summary,
     plot_class_distribution
 )
 
@@ -14,5 +15,6 @@ __all__ = [
     'plot_sample_beats',
     'plot_class_performance',
     'plot_class_distribution',
+    'plot_summary',
     'generate_report'
 ]
