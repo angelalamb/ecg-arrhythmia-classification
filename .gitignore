@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environment
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Data - download via scripts/download_data.py
+data/raw/
+
+# Model outputs
+outputs/
+
+# Training logs
+training_logs/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
