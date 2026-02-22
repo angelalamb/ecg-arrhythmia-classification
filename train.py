@@ -7,6 +7,7 @@ from torch.utils.data import DataLoader
 from src.utils.config import Config
 from src.data.loader import MITBIHLoader
 from src.data.dataset import ECGDataset
+from src.models.multiscale_cnn import MultiScaleECGClassifier
 from src.models.ecg_classifier import ECGClassifier
 from src.training.trainer import ECGTrainer
 from src.training.evaluator import ECGEvaluator
@@ -40,7 +41,7 @@ def main():
     logger = setup_logging(Path("training_logs"), timestamp)
 
     logger.info("="*70)
-    logger.info("ECG ARRHYTHMIA CLASSIFICATION")
+    logger.info(f"ECG ARRHYTHMIA CLASSIFICATION - Model: {config.model_name}")
     logger.info("="*70)
     logger.info(f"Output: {output_dir}")
 
@@ -65,7 +66,8 @@ def main():
     test_loader = DataLoader(test_dataset, batch_size=config.batch_size, shuffle=False)
 
     # Create model
-    model = ECGClassifier(
+    model = MultiScaleECGClassifier(
+        input_size=config.window_size,
         num_classes=5,
         dropout=config.dropout
     )
