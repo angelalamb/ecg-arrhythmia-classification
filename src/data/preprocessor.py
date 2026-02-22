@@ -52,21 +52,17 @@ class ECGPreprocessor:
         signal = record_data['signal']
         fs = record_data['fs']
     
-        # Denoise
         signal = self.denoise(signal, fs)
-    
-        # Segment into beats (which will normalize each individually)
+
         beats, valid_indices = self.segment_beats(
             signal, 
             record_data['sample_indices']
         )
     
-        # Map all labels to AAMI classes
         loader = MITBIHLoader()
         all_labels = [loader.map_to_aami(sym) 
                     for sym in record_data['symbols']]
     
-        # Keep only labels for successfully segmented beats
         valid_labels = [all_labels[i] for i in valid_indices]
     
         return beats, valid_labels

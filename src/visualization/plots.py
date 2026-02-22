@@ -9,6 +9,7 @@ from pathlib import Path
 _BYG_CMAP = mcolors.LinearSegmentedColormap.from_list('BlYlGn', ['steelblue', 'yellow', 'darkgreen'])
 
 logger = logging.getLogger(__name__)
+
 # Set style
 plt.style.use('seaborn-v0_8-darkgrid')
 sns.set_palette("husl")
