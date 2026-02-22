@@ -75,7 +75,7 @@ python train.py
 ### Overall Performance
 
 <p align="center">
-  <img src="outputs/train_20260221_141602/figures/1_summary.png" width="900">
+  <img src="assets/figures/summary.png" width="900">
 </p>
 
 **Key Highlights:**
@@ -84,18 +84,10 @@ python train.py
 - 81.7% F1 on Ventricular beats (critical arrhythmia)
 - 94.2% F1 on Paced beats
 
-### Confusion Matrix
-
-<p align="center">
-  <img src="outputs/train_20260221_141602/figures/confusion_matrix.png" width="700">
-</p>
-
-Green diagonal shows correct predictions. Model achieves >99% specificity on Normal beats while maintaining good sensitivity for dangerous arrhythmias (VE).
-
 ### Sample ECG Morphology
 
 <p align="center">
-  <img src="outputs/train_20260221_141602/figures/sample_beats.png" width="700">
+  <img src="assets/figures/sample_beats.png" width="700">
 </p>
 
 ## Citation
