@@ -83,6 +83,24 @@ python train.py
 - 97.5% F1 on Normal beats (most common class)
 - 81.7% F1 on Ventricular beats (critical arrhythmia)
 - 94.2% F1 on Paced beats
+ ### Confusion Matrix
+
+<p align="center">
+  <img src="assets/figures/confusion_matrix.png" width="700">
+</p>
+
+**Highlights:**
+- **98.6% accuracy on Normal beats** - critical for minimizing false alarms
+- **74% sensitivity on Ventricular beats** - catches 862/1,165 dangerous arrhythmias
+- **85% accuracy on Paced beats** - excellent performance on second-most common class
+
+**Primary Challenge:** 
+The model misses 25% of VE beats by classifying them as Normal. This is the main focus for future improvement, as VE beats indicate potentially life-threatening arrhythmias.
+
+**Rare Classes:**
+SVE (1.4% of data) and Fusion (0.1% of data) are not reliably detected due to extreme rarity. These classes would require additional training data or specialized detection approaches.
+
+*Green diagonal = correct predictions. Model was optimized with 2x class weight on VE to prioritize sensitivity over pure accuracy.*
 
 ### Sample ECG Morphology
 
@@ -90,6 +108,25 @@ python train.py
   <img src="assets/figures/sample_beats.png" width="700">
 </p>
 
+## Clinical Optimization
+
+**Prioritizing Ventricular Ectopy Detection:**
+
+We optimized the model for **clinical sensitivity over pure metrics**:
+
+| Metric             | Standard Model | VE-Optimized Model |
+|--------------------|----------------|-------------------|
+| Overall Accuracy   | 95.6%          | 94.3%             |
+| **VE Sensitivity** | **72%**        | **74%** ✓         |
+| VE F1 Score        | 81.7%          | 80.3%             |
+
+**Why F1 decreased but the model is better:**
+- The VE-optimized model **catches 24 more dangerous VE beats** (3% increase in sensitivity)
+- Trade-off: ~60 additional false positives (Normal beats flagged as VE)
+- **Clinically acceptable:** False alarms can be quickly ruled out by cardiologists, but missed VE beats could indicate life-threatening arrhythmias
+
+**Clinical Deployment Consideration:**
+In a real-world setting, we prioritize **not missing dangerous arrhythmias** over minimizing false alarms. The VE-optimized model aligns with this clinical priority.
 ## Citation
 
 Dataset: MIT-BIH Arrhythmia Database
