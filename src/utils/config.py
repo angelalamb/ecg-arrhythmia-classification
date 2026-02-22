@@ -15,6 +15,9 @@ class Config:
     
     # Model architecture
     dropout: float = 0.3
+
+    # Model name
+    model_name: str = 'multiscale_cnn'
     
     # Training hyperparameters
     batch_size: int = 256
