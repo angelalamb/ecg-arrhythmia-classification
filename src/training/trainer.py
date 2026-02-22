@@ -1,5 +1,6 @@
 import logging
 import torch
+from torch.mtia import device
 import torch.nn as nn
 from torch.utils.data import DataLoader
 from sklearn.metrics import accuracy_score, f1_score
@@ -11,11 +12,6 @@ logger = logging.getLogger(__name__)
 
 class ECGTrainer: 
     def __init__(self, model, config, output_dir):
-        self.model = model
-        self.config = config
-        self.output_dir = Path(output_dir)
-        self.output_dir.mkdir(parents=True, exist_ok=True)
-        
         # Setup device
         if config.device == 'auto':
             if torch.backends.mps.is_available():
@@ -26,8 +22,22 @@ class ECGTrainer:
                 self.device = torch.device("cpu")
         else:
             self.device = torch.device(config.device)
+
+        self.model = model.to(self.device)
+        self.config = config
+        self.output_dir = Path(output_dir)
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+
+        # Boost VE, leave others at baseline
+        custom_weights = torch.FloatTensor([
+            1.0,   # Normal
+            1.0,   # SVE 
+            2.0,   # VE 
+            1.0,   # Fusion 
+            1.0    # Paced
+        ]).to(self.device)
         
-        self.model.to(self.device)
+        self.criterion = nn.CrossEntropyLoss(weight=custom_weights)
         
         # Loss and optimizer
         self.criterion = nn.CrossEntropyLoss()
