@@ -88,6 +88,7 @@ Model uses **2x class weight on VE** to prioritize detecting dangerous arrhythmi
 
 **Key Observations:**
 - **Normal beats: 99.8% correctly classified** (16,978/17,005) - excellent specificity
+- **Abnormal beats: 79.9% correctly classified** (2,581/3,228 VE and Paced beats correctly identified)
 - **VE beats: 74.4% sensitivity** (867/1,165 detected) - good for dangerous arrhythmias
 - **Paced beats: 83.1% correctly classified** (1,714/2,063) - very good performance
 
